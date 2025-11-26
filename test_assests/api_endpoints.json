@@ -1,0 +1,40 @@
+{
+  "project_name": "E-Shop Checkout API",
+  "version": "1.0.0",
+  "endpoints": {
+    "POST /apply_coupon": {
+      "description": "Validates and applies a discount code to the cart.",
+      "request_body": {
+        "code": "string"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "discount_type": "percentage | fixed",
+          "amount": "number"
+        },
+        "400": {
+          "error": "Invalid coupon code"
+        }
+      }
+    },
+    "POST /submit_order": {
+      "description": "Finalizes the purchase and processes payment.",
+      "request_body": {
+        "full_name": "string",
+        "email": "string",
+        "shipping_method": "standard | express",
+        "payment_method": "credit_card | paypal"
+      },
+      "responses": {
+        "200": {
+          "message": "Payment Successful!",
+          "order_id": "string"
+        },
+        "422": {
+          "error": "Validation Error (missing fields)"
+        }
+      }
+    }
+  }
+}

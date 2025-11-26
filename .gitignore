@@ -1,0 +1,42 @@
+--- Python & Environment ---
+
+pycache/
+*.pyc
+*.pyo
+*.pyd
+venv/
+env/
+.venv/
+.env
+
+--- Project Specific Data ---
+
+Ignore the Vector Database (It is large and rebuilt on run)
+
+vector_db/
+
+Ignore the runtime assets folder (where uploads go)
+
+You should keep 'test_assets/' tracked, but ignore the folder used by the API for processing
+
+assets/
+
+--- IDE Settings ---
+
+.vscode/
+.idea/
+*.swp
+
+--- AI & Model Caching ---
+
+Ignore local Hugging Face model cache if stored locally
+
+models/
+*.bin
+*.pth
+*.onnx
+
+--- Operating System ---
+
+.DS_Store
+Thumbs.db

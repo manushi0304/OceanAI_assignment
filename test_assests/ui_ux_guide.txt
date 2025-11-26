@@ -1,0 +1,19 @@
+UI/UX Standards and Guidelines
+
+1. Buttons
+   - The "Add to Cart" buttons must be clearly visible.
+   - The "Pay Now" button must be green (Hex: #008000 or similar) to indicate a positive action.
+   - Secondary buttons like "Apply Coupon" should be neutral in color.
+
+2. Typography & Colors
+   - Main headings must be black.
+   - Price text should be clear and legible.
+
+3. Form Validation Feedback
+   - Error messages (e.g., missing fields, invalid codes) must be displayed in red text.
+   - Success messages (e.g., "Coupon Applied", "Payment Successful") must be displayed in green text.
+   - Inline validation should appear immediately after the user interacts with the form.
+
+4. Layout
+   - The "Cart Total" must be updated dynamically without refreshing the page.
+   - Shipping options should be presented as radio buttons.

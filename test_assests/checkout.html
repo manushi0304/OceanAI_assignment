@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Shop Checkout</title>
+    <style>
+        .product { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .cart-section { margin-top: 20px; padding: 15px; background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Checkout Page</h1>
+    
+    <div id="products">
+        <div class="product">
+            <h3>Gaming Mouse</h3>
+            <p class="price">$50.00</p>
+            <button id="add-mouse" class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        
+        <div class="product">
+            <h3>Mechanical Keyboard</h3>
+            <p class="price">$100.00</p>
+            <button id="add-keyboard" class="add-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div id="cart-summary" class="cart-section">
+        <h3>Cart Total: <span id="total-price">$0.00</span></h3>
+        <input type="text" id="discount-code" placeholder="Enter Code (e.g. SAVE15)">
+        <button id="apply-coupon" onclick="applyCoupon()">Apply Coupon</button>
+    </div>
+
+    <form id="checkout-form" onsubmit="event.preventDefault(); validateForm();">
+        <h3>Shipping Details</h3>
+        <input type="text" id="full-name" placeholder="Full Name"><br><br>
+        <input type="email" id="email" placeholder="Email"><br><br>
+        
+        <label>Shipping Method:</label><br>
+        <input type="radio" name="shipping" value="standard" checked onchange="updateShipping()"> Standard (Free)
+        <input type="radio" name="shipping" value="express" onchange="updateShipping()"> Express (+$10)<br><br>
+
+        <button type="submit" id="pay-now" style="background-color: green; color: white; padding: 10px;">Pay Now</button>
+    </form>
+    <div id="message"></div>
+
+    <script>
+        // State variables
+        let cartTotal = 0;
+        let discountMultiplier = 1; // 1 means no discount
+        let discountFlat = 0;
+        
+        // DYNAMIC: Reads the price from the HTML element sibling
+        function addToCart(buttonElement) {
+            // Find the <p> tag with class "price" inside the same product container
+            const productDiv = buttonElement.parentElement;
+            const priceText = productDiv.querySelector('.price').innerText;
+            
+            // Convert "$50.00" -> 50.00
+            const price = parseFloat(priceText.replace('$', ''));
+            
+            cartTotal += price;
+            updateDisplay();
+        }
+
+        function applyCoupon() {
+            const codeInput = document.getElementById('discount-code').value.trim();
+            const msg = document.getElementById('message');
+            
+            // Reset discounts first
+            discountMultiplier = 1;
+            discountFlat = 0;
+
+            if (codeInput === 'SAVE15') {
+                discountMultiplier = 0.85; // 15% off
+                showMsg("Coupon Applied: 15% Off", "success");
+            } else if (codeInput === 'WELCOME10') {
+                discountFlat = 10;
+                showMsg("Coupon Applied: $10 Off", "success");
+            } else if (codeInput === "") {
+                showMsg("Please enter a code", "error");
+            } else {
+                showMsg("Invalid Coupon", "error");
+            }
+            updateDisplay();
+        }
+
+        function updateShipping() {
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            // Calculate Shipping dynamically
+            let shippingCost = 0;
+            const shippingOptions = document.getElementsByName('shipping');
+            for (let option of shippingOptions) {
+                if (option.checked && option.value === 'express') {
+                    shippingCost = 10;
+                }
+            }
+
+            // Calculate Final Total
+            let finalPrice = cartTotal;
+            
+            // Apply Percentage Discount
+            finalPrice = finalPrice * discountMultiplier;
+            
+            // Apply Flat Discount
+            finalPrice = finalPrice - discountFlat;
+            
+            // Apply Shipping
+            finalPrice += shippingCost;
+
+            // Prevent negative prices
+            if (finalPrice < 0) finalPrice = 0;
+
+            document.getElementById('total-price').innerText = "$" + finalPrice.toFixed(2);
+        }
+
+        function validateForm() {
+            const name = document.getElementById('full-name').value;
+            const email = document.getElementById('email').value;
+            
+            if (!name || !email) {
+                showMsg("Field required", "error");
+            } else {
+                showMsg("Payment Successful!", "success");
+            }
+        }
+
+        function showMsg(text, type) {
+            const msg = document.getElementById('message');
+            msg.innerText = text;
+            msg.className = type;
+        }
+    </script>
+</body>
+</html>
